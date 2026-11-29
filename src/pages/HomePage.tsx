@@ -4,8 +4,10 @@ import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { home } from '@/content';
 import MembershipButton from '@/components/MembershipButton';
 import { asset, link } from '@/lib/paths';
+import { useUpcomingMeetings } from '@/lib/meetings';
 
 export default function HomePage() {
+  const [next] = useUpcomingMeetings();
   const benefitSpan: Record<string, string> = {
     large: 'md:col-span-2',
     medium: 'md:col-span-1',
@@ -212,11 +214,11 @@ export default function HomePage() {
               <Reveal className="md:col-span-4">
                 <div className="flex items-start gap-3 text-white">
                   <span className="font-heading text-7xl font-extrabold leading-none lg:text-8xl">
-                    {home.event.day}
+                    {next?.day}
                   </span>
                   <span className="mt-2 flex flex-col font-heading text-xl font-bold uppercase tracking-wider">
-                    {home.event.month}
-                    <span className="text-primary">{home.event.year}</span>
+                    {next?.month}
+                    <span className="text-primary">{next?.year}</span>
                   </span>
                 </div>
               </Reveal>
@@ -233,7 +235,7 @@ export default function HomePage() {
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   <p className="flex items-center gap-2 text-sm text-white/80">
                     <MapPin size={16} className="text-primary" />
-                    {home.event.location}
+                    {next ? `${next.weekday} · ${next.time} · ${next.location}` : ''}
                   </p>
                   <a
                     href={link('/etkinlikler')}

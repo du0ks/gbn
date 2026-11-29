@@ -38,7 +38,7 @@ export const pages: PageRoute[] = [
     Component: EventsPage,
     title: `Etkinlikler — ${SUFFIX}`,
     description:
-      "GBN Aylık Networking Buluşması 21 Aralık 2026'da. Tanışma toplantısı, spesifik talepler ve konuk konuşmacı sunumu.",
+      "GBN aylık networking buluşmaları her ay Cumartesi 09:00–12:00. 2026–2027 buluşma takvimi: tanışma toplantısı, spesifik talepler ve konuk konuşmacı sunumu.",
   },
 ];
 

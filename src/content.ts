@@ -96,13 +96,10 @@ export const home = {
   },
   event: {
     label: 'Yaklaşan etkinlik',
-    day: '21',
-    month: 'Aralık',
-    year: '2026',
+    // tarih ve saat aşağıdaki `meetings` takviminden otomatik gelir
     title: 'GBN Aylık Networking Buluşması',
     description:
-      'Buluşma tanışma toplantısıyla başlayacak, spesifik taleplerle devam edecek ve konuk konuşmacı sunumuyla sona erecek.',
-    location: 'Mekân duyuruda açıklanacak',
+      'Buluşma tanışma toplantısıyla başlar, spesifik taleplerle devam eder ve konuk konuşmacı sunumuyla sona erer.',
     cta: { label: 'Etkinlikler Sayfası', href: '/etkinlikler' },
   },
   cta: {
@@ -205,14 +202,12 @@ export const events = {
       'GBN üyeleri her ay düzenli networking buluşmalarında bir araya gelir. Tanışır, taleplerini paylaşır ve birbirine iş yönlendirir.',
   },
   upcoming: {
-    label: 'Yaklaşan etkinlik',
-    day: '21',
-    month: 'Aralık',
-    year: '2026',
-    weekday: 'Pazartesi',
+    label: 'Sıradaki buluşma',
+    calendarTitle: 'Buluşma takvimi',
+    calendarHint: 'Ayrıntılar için kartın üzerine gelin',
     title: 'GBN Aylık Networking Buluşması',
     description:
-      'Buluşma tanışma toplantısıyla başlayacak, spesifik taleplerle devam edecek ve konuk konuşmacı sunumuyla sona erecek.',
+      'Buluşma tanışma toplantısıyla başlar, spesifik taleplerle devam eder ve konuk konuşmacı sunumuyla sona erer.',
     program: [
       {
         id: 'program-1',
@@ -231,14 +226,24 @@ export const events = {
         description: 'Buluşma, alanında deneyimli bir konuşmacının sunumuyla sona erer.',
       },
     ],
-    details: [
-      { id: 'detail-date', label: 'Tarih', value: '21 Aralık 2026, Pazartesi' },
-      { id: 'detail-place', label: 'Saat ve mekân', value: 'Duyuruda açıklanacak' },
-    ],
   },
   follow: {
     title: 'Duyurulardan ilk sen haberdar ol',
     description:
-      'Mekân, saat ve kayıt bilgileri sosyal medya hesaplarımızdan duyurulacak.',
+      'Mekân ve kayıt bilgileri sosyal medya hesaplarımızdan duyurulacak.',
   },
+} as const;
+
+/**
+ * Aylık networking buluşmaları takvimi. Yeni tarih eklemek / değiştirmek için yalnızca bu listeyi düzenleyin.
+ * Geçmiş tarihler sitede otomatik gizlenir; ilk gelecek tarih "sıradaki buluşma" olarak öne çıkar.
+ */
+export const meetings = {
+  dates: [
+    '2026-12-12', '2027-01-16', '2027-02-06', '2027-03-20', '2027-04-03', '2027-05-08', '2027-06-12',
+    '2027-07-10', '2027-08-21', '2027-09-11', '2027-10-23', '2027-11-27', '2027-12-18',
+  ],
+  startTime: '09:00',
+  endTime: '12:00',
+  location: 'Mekân duyuruda açıklanacak',
 } as const;
