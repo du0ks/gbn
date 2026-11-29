@@ -57,3 +57,12 @@ server {
 ## Not
 
 `/iletisim` sayfası henüz yok; şimdilik "Bu sayfa henüz hazır değil" sayfasına düşer.
+
+## Üye uygulaması (PWA) ve sunucu
+
+| Klasör | İçerik |
+| --- | --- |
+| `app/` | Üyelerin kullandığı PWA (ziyaret onayı, iş yönlendirme, KPI, yönetim). Ayrıntı: `app/README.md` |
+| `server/` | Uygulamanın sunucusu (PocketBase: üyelik, yetki kuralları, e-postalar, günlük hatırlatmalar). Ayrıntı: `server/README.md` |
+
+Deneme yayını: https://exportapp2024.github.io/gbn-app/
