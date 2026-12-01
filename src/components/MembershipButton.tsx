@@ -1,12 +1,7 @@
 import type { ReactNode } from 'react';
-import { showToast } from './Toast';
+import { openApplication } from './ApplicationModal';
 
-export const MEMBERSHIP_MESSAGE = 'Üyelik başvuruları çok yakında açılacak.';
-
-/**
- * Üyelik butonları şimdilik görünür ama bir sayfa açmaz; tıklanınca bilgi mesajı gösterir.
- * Başvurular açıldığında bu bileşeni <a href={link('/uyelik')}> ile değiştirmek yeterli.
- */
+/** Üyelik butonları başvuru formunu (ekranın önüne açılan pencere) açar. */
 export default function MembershipButton({
   className,
   children,
@@ -22,7 +17,7 @@ export default function MembershipButton({
       className={className}
       onClick={() => {
         onClick?.();
-        showToast(MEMBERSHIP_MESSAGE);
+        openApplication();
       }}
     >
       {children}

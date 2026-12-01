@@ -43,10 +43,10 @@ function AuthLayout({ children }: { children: ReactNode }) {
             <p className="kicker text-white/80">
               <span className="h-1.5 w-1.5 bg-primary" /> Üye uygulaması
             </p>
-            <h1 className="mt-4 font-heading text-5xl font-extrabold leading-[1.05] tracking-tight">
-              Networkünü aç,
+            <h1 className="mt-4 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight">
+              Daha fazla nitelikli müşteri
               <br />
-              <span className="text-primary">işin büyüsün.</span>
+              <span className="text-primary">almaya hazır mısınız?</span>
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-white/75">
               Ziyaretlerini, iş yönlendirmelerini ve misafirlerini tek yerden takip et. Grubundaki her bağlantı somut işe dönüşsün.
@@ -287,7 +287,10 @@ export function RegisterPage() {
         <label className="flex items-start gap-3 text-sm text-muted-foreground">
           <input type="checkbox" checked={kvkk} onChange={(e) => setKvkk(e.target.checked)} required className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]" />
           <span>
-            İletişim bilgilerimin GBN grup üyeleriyle paylaşılmasını ve kişisel verilerimin KVKK kapsamında işlenmesini kabul ediyorum.
+            <a href={CONTACT.kvkk} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-primary/50 underline-offset-2">
+              KVKK kapsamında verilerimin işlenmesini kabul ediyorum.
+            </a>{' '}
+            İletişim bilgilerim GBN grup üyeleriyle paylaşılır.
           </span>
         </label>
         <Button type="submit" block size="lg" loading={busy}>

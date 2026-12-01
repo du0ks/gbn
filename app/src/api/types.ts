@@ -95,7 +95,7 @@ export interface GbnEvent {
   id: string;
   title: string;
   date: string; // YYYY-MM-DD
-  startTime?: string; // "09:00"
+  startTime?: string; // "08:59"
   endTime?: string; // "12:00"
   location: string;
   description: string;

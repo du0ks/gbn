@@ -1,31 +1,15 @@
-import { CalendarPlus, ChevronDown, Clock, MapPin, UserPlus } from 'lucide-react';
+import { ChevronDown, Clock, MapPin, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import type { GbnEvent } from '@/api/types';
 import { useApp } from '@/lib/store';
-import { daysUntil, formatDate, monthName, parseDate } from '@/lib/format';
+import { daysUntil, formatDate, monthName, parseDate, timeRange } from '@/lib/format';
 import { Button, Card, Empty, Kicker, PageHeader } from '@/components/ui';
 import { CONTACT } from '@/config/env';
 
 const weekdays = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 const img = import.meta.env.BASE_URL + 'images/events.webp';
 
-export const timeRange = (e: GbnEvent) => (e.startTime ? `${e.startTime}${e.endTime ? '–' + e.endTime : ''}` : 'Saat duyuruda açıklanacak');
-
-function icsFor(e: GbnEvent) {
-  const d = e.date.replace(/-/g, '');
-  const t = (x?: string) => (x ? x.replace(':', '') + '00' : '');
-  const timed = !!e.startTime;
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GBN//TR', 'BEGIN:VEVENT',
-    `UID:${e.id}@gbntr.com`,
-    timed ? `DTSTART:${d}T${t(e.startTime)}` : `DTSTART;VALUE=DATE:${d}`,
-    ...(timed && e.endTime ? [`DTEND:${d}T${t(e.endTime)}`] : []),
-    `SUMMARY:${e.title}`, `LOCATION:${e.location}`,
-    `DESCRIPTION:${e.description.replace(/\n/g, '\\n')}`, 'END:VEVENT', 'END:VCALENDAR',
-  ].join('\r\n');
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-}
 
 export default function EventsPage() {
   const { events } = useApp();
@@ -40,7 +24,7 @@ export default function EventsPage() {
       <PageHeader
         kicker="Etkinlikler"
         title={<>Yüz yüze tanış, <span className="text-primary">birlikte büyü.</span></>}
-        subtitle={`GBN üyeleri her ay Cumartesi sabahı ${next ? timeRange(next) : ''} arasında networking buluşmasında bir araya gelir.`}
+        subtitle={`GBN üyeleri her ay Cumartesi sabahı ${next?.startTime ? `tam ${next.startTime}'da` : ''} networking buluşmasında bir araya gelir.`}
       />
 
       {!next && <Empty title="Planlanmış etkinlik yok" text="Yeni buluşmalar duyurulduğunda burada görünecek." />}
@@ -54,14 +38,11 @@ export default function EventsPage() {
               <DateBlock date={next.date} big />
               <h2 className="mt-5 font-heading text-2xl font-bold lg:text-3xl">{next.title}</h2>
               <p className="mt-3 max-w-xl leading-relaxed text-white/80">{next.description}</p>
-              <div className="mt-5 flex flex-col gap-2 text-sm text-white/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
-                <span className="flex items-center gap-2"><Clock size={16} className="text-primary" /> {formatDate(next.date, { weekday: true })} · {timeRange(next)}</span>
-                <span className="flex items-center gap-2"><MapPin size={16} className="text-primary" /> {next.location}</span>
+              <div className="mt-5 flex flex-col gap-2 text-xs text-white/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                <span className="flex items-center gap-2 whitespace-nowrap"><Clock size={14} className="text-primary" /> {formatDate(next.date, { weekday: true })} · {timeRange(next)}</span>
+                <span className="flex items-center gap-2"><MapPin size={14} className="text-primary" /> {next.location}</span>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={icsFor(next)} download="gbn-bulusma.ics">
-                  <Button variant="white"><CalendarPlus size={16} /> Takvime ekle</Button>
-                </a>
                 <Link to="/kaydet/misafir">
                   <Button variant="primary"><UserPlus size={16} /> Misafir getir</Button>
                 </Link>
@@ -85,7 +66,7 @@ export default function EventsPage() {
                 ))}
               </ol>
               <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
-                Mekân duyuruda açıklanacak. Sorular için: <a className="font-semibold text-primary" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                Mekân: {next.location}. Sorular için: <a className="font-semibold text-primary" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               </p>
             </Card>
           )}
@@ -129,7 +110,7 @@ function DateBlock({ date, big }: { date: string; big?: boolean }) {
   const d = parseDate(date);
   return (
     <div className={`flex items-start gap-3 ${big ? 'mt-5' : ''}`}>
-      <span className={`font-heading font-extrabold leading-none ${big ? 'text-7xl lg:text-8xl' : 'text-5xl'}`}>{d.getDate()}</span>
+      <span className={`font-heading font-extrabold leading-none ${big ? 'text-6xl lg:text-7xl' : 'text-5xl'}`}>{d.getDate()}</span>
       <span className={`mt-1.5 flex flex-col font-heading font-bold uppercase tracking-wider ${big ? 'text-lg' : 'text-sm'}`}>
         {monthName(d.getMonth() + 1)}
         <span className="text-primary">{d.getFullYear()}</span>
@@ -169,14 +150,14 @@ function ExpandingEventCard({ e, open, onToggle }: { e: GbnEvent; open: boolean;
             <ChevronDown size={18} className={`mt-1 shrink-0 opacity-50 transition-transform duration-300 lg:hidden ${open ? 'rotate-180' : ''}`} />
           </div>
           <p className="mt-3 font-heading font-bold leading-snug">{e.title}</p>
-          <p className={`mt-1.5 flex items-center gap-1.5 text-sm transition-colors lg:group-hover/card:text-white/80 ${open ? 'text-white/80' : 'text-muted-foreground'}`}>
+          <p className={`mt-1.5 flex items-center gap-1.5 whitespace-nowrap text-xs transition-colors lg:group-hover/card:text-white/80 ${open ? 'text-white/80' : 'text-muted-foreground'}`}>
             <Clock size={14} className="text-primary" /> {weekdays[d.getDay()]} · {timeRange(e)}
           </p>
 
           {/* açılan ayrıntılar */}
           <div className={`grid transition-[grid-template-rows] duration-300 ease-out lg:group-hover/card:grid-rows-[1fr] lg:group-focus-visible/card:grid-rows-[1fr] ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
             <div className="overflow-hidden">
-              <p className="mt-3 flex items-center gap-1.5 text-sm text-white/80"><MapPin size={14} className="text-primary" /> {e.location}</p>
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-white/80"><MapPin size={14} className="text-primary" /> {e.location}</p>
               <p className="mt-3 text-sm leading-relaxed text-white/75">{e.description}</p>
               {e.program && (
                 <ol className="mt-3 space-y-1 text-sm text-white/85">
@@ -185,14 +166,6 @@ function ExpandingEventCard({ e, open, onToggle }: { e: GbnEvent; open: boolean;
                   ))}
                 </ol>
               )}
-              <a
-                href={icsFor(e)}
-                download={`gbn-bulusma-${e.date}.ics`}
-                onClick={(ev) => ev.stopPropagation()}
-                className="mt-4 inline-flex items-center gap-2 bg-white px-3.5 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-white"
-              >
-                <CalendarPlus size={15} /> Takvime ekle
-              </a>
             </div>
           </div>
         </div>

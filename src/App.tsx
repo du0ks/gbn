@@ -1,6 +1,7 @@
 import Header from '@/layouts/Header';
 import Footer from '@/layouts/Footer';
 import Toast from '@/components/Toast';
+import ApplicationModal from '@/components/ApplicationModal';
 import { resolvePage } from '@/routes';
 
 export default function App({ pathname }: { pathname: string }) {
@@ -13,6 +14,7 @@ export default function App({ pathname }: { pathname: string }) {
       <Component />
       <Footer />
       <Toast />
+      <ApplicationModal />
     </div>
   );
 }

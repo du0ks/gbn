@@ -369,7 +369,7 @@ export function createDemoApi(): Api {
     referrals: async () => db.referrals,
     guests: async () => db.guests,
     strategicVisits: async () => db.strategic,
-    events: async () => db.events,
+    events: async () => meetingEvents, // takvim her zaman config'ten (eski localStorage verisi eskimesin)
     notifications: async () => db.notifications.filter((n) => n.user === userId),
 
     async createVisit(input: NewVisit) {

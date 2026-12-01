@@ -11,7 +11,7 @@ export interface Meeting {
   month: string;
   year: string;
   weekday: string;
-  time: string; // "09:00–12:00"
+  time: string; // "08:59 ile 12:00 arası"
   location: string;
 }
 
@@ -24,8 +24,8 @@ export const allMeetings: Meeting[] = meetings.dates.map((date) => {
     month: months[m - 1]!,
     year: String(y),
     weekday: weekdays[new Date(y, m - 1, d).getDay()]!,
-    time: `${meetings.startTime}–${meetings.endTime}`,
-    location: meetings.location,
+    time: `${meetings.startTime} ile ${meetings.endTime} arası`,
+    location: meetings.locations[date] ?? meetings.location,
   };
 });
 
@@ -48,19 +48,4 @@ export function useUpcomingMeetings(): Meeting[] {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return list;
-}
-
-/** Takvime ekle (.ics) bağlantısı */
-export function icsHref(m: Meeting, title: string, description: string): string {
-  const d = m.date.replace(/-/g, '');
-  const t = (x: string) => x.replace(':', '') + '00';
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GBN//TR', 'BEGIN:VEVENT',
-    `UID:${m.id}@gbntr.com`,
-    `DTSTART:${d}T${t(meetings.startTime)}`,
-    `DTEND:${d}T${t(meetings.endTime)}`,
-    `SUMMARY:${title}`, `LOCATION:${m.location}`, `DESCRIPTION:${description}`,
-    'END:VEVENT', 'END:VCALENDAR',
-  ].join('\r\n');
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 }

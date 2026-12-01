@@ -3,16 +3,16 @@
  */
 export const home = {
   hero: {
-    badge: 'Türkiye merkezli iş ağı',
-    titleLine: 'Networkünü aç,',
-    titleAccent: 'işin büyüsün.',
+    badge: 'Ankara merkezli iş ağı',
+    titleLine: 'Daha fazla nitelikli müşteri',
+    titleAccent: 'almaya hazır mısınız?',
     subtitle:
-      'GBN, KOBİ sahiplerinin ve girişimcilerin kontaklarını ve bağlantılarını birbirine açtığı bir iş ağıdır. Üyelerine güvenilir iş ortaklıkları ve somut sonuçlar sağlar.',
+      'GBN, girişimcilerin ve iş insanlarının kontaklarını ve bağlantılarını birbirine açtığı bir iş ağıdır. Üyelerine güvenilir iş ortaklıkları ve somut sonuçlar sağlar.',
     primaryCta: { label: 'Üyelik Başvurusu', href: '/uyelik' },
     secondaryCta: { label: 'Nasıl Çalışır?', href: '#nasil-calisir' },
     tags: [
-      { id: 'tag-kobi', text: 'KOBİ odaklı' },
-      { id: 'tag-turkiye', text: "Türkiye'nin networkü" },
+      { id: 'tag-is', text: 'İş odaklı' },
+      { id: 'tag-ankara', text: "Ankara'nın networkü" },
       { id: 'tag-guven', text: 'Güven temelli' },
     ],
   },
@@ -33,14 +33,14 @@ export const home = {
         number: '02',
         title: 'Kimi arıyorsun?',
         description:
-          'Aradığın kontağa, grup üyelerinin kendi ağları üzerinden ulaş. Kimin kimi tanıdığını bilemezsin.',
+          'Ulaşmak istediğin kontak kişiye, grup üyelerinin kendi ağları üzerinden ulaş. Kimin kimi tanıdığını bilemezsin.',
       },
       {
         id: 'step-3',
         number: '03',
-        title: 'Ağını aç',
+        title: 'Networkünü aç',
         description:
-          'Sen de kendi kontaklarını ve bağlantılarını diğer üyelere aç; böylece tüm ekibin iş kapasitesi artsın.',
+          'Sen de kendi kontaklarını ve bağlantılarını diğer üyelerle açarak tüm gruba iş kapasitesi kazandır.',
       },
       {
         id: 'step-4',
@@ -106,15 +106,17 @@ export const home = {
     kicker: 'Üyelik',
     title: 'Aramıza katıl, networkün gücüyle çalış',
     description:
-      'GBN üyeliği başvuru üzerine kuruludur. Her başvuru değerlendirilir; ağın güven dengesini korumak için üye sayısı kontrollü büyür.',
+      'GBN üyeliği başvuru üzerine kuruludur. Her başvuru değerlendirilir. Ağın güven dengesini korumak için üye sayısı kontrollü büyür.',
     primaryCta: { label: 'Başvuru Formu', href: '/uyelik' },
     secondaryCta: { label: 'Sorularını Sor', href: '#iletisim' },
   },
 } as const;
 
 export const social = {
-  linkedin: 'https://www.linkedin.com/company/inovakademiltd/',
-  instagram: 'https://www.instagram.com/inovakademi/',
+  instagram: 'https://www.instagram.com/gbnetworking/',
+  instagramHandle: '@GBNetworking',
+  /** Facebook sayfası açılınca adresini buraya yazın; boşken bağlantı gösterilmez. */
+  facebook: '' as string,
 } as const;
 
 export const about = {
@@ -123,13 +125,13 @@ export const about = {
     titleLine: 'Güçlerimizi birleştiriyor,',
     titleAccent: 'birlikte büyüyoruz.',
     subtitle:
-      'Güç Birliği Networking (GBN), KOBİ sahiplerini ve girişimcileri güvene dayalı bir iş ağında buluşturur. Üyelerimiz kontaklarını ve bağlantılarını birbirine açarak yeni iş fırsatlarına ulaşır.',
+      'Güç Birliği Networking (GBN), girişimcileri ve iş insanlarını güvene dayalı bir iş ağında buluşturur. Üyelerimiz kontaklarını ve bağlantılarını birbirine açarak yeni iş fırsatlarına ulaşır.',
   },
   story: {
     kicker: 'Biz kimiz?',
     title: '34 yıllık networking deneyimiyle kurulan bir iş ağı',
     paragraphs: [
-      'GBN, 34 yıllık networking deneyimi üzerine kurulmuş, Türkiye merkezli bir iş ağıdır. KOBİ sahiplerini ve girişimcileri düzenli olarak bir araya getirir, aralarında kurulan bağlantıların somut işe dönüşmesini sağlar.',
+      'GBN, 34 yıllık networking deneyimi üzerine kurulmuş, Ankara merkezli bir iş ağıdır. Girişimcileri ve iş insanlarını düzenli olarak bir araya getirir, aralarında kurulan bağlantıların somut işe dönüşmesini sağlar.',
       'Sistemimizde her sektörden yalnızca bir üye yer alır. Bu sayede üyeler arasında rekabet oluşmaz. Üyeler kontaklarını birbirine açar, ihtiyaç duydukları kişiye diğer üyelerin ağı üzerinden ulaşır ve birbirlerine iş yönlendirir.',
     ],
   },
@@ -141,7 +143,7 @@ export const about = {
   ],
   vision: {
     title: 'Vizyonumuz',
-    text: "KOBİ sahiplerinin ve girişimcilerin güvenle iş birliği yaptığı, Türkiye'nin önde gelen iş ağı olmak.",
+    text: "Girişimcilerin ve iş insanlarının güvenle iş birliği yaptığı, Ankara'nın önde gelen iş ağı olmak.",
   },
   mission: {
     title: 'Misyonumuz',
@@ -243,7 +245,40 @@ export const meetings = {
     '2026-12-12', '2027-01-16', '2027-02-06', '2027-03-20', '2027-04-03', '2027-05-08', '2027-06-12',
     '2027-07-10', '2027-08-21', '2027-09-11', '2027-10-23', '2027-11-27', '2027-12-18',
   ],
-  startTime: '09:00',
+  startTime: '08:59',
   endTime: '12:00',
   location: 'Mekân duyuruda açıklanacak',
+  /** Mekânı açıklanan buluşmalar (tarih → mekân); listede olmayanlar `location` metnini gösterir. */
+  locations: { '2026-12-12': 'Greenpark Çukurambar' } as Record<string, string>,
+} as const;
+
+/** Üyelik başvuru formu (Üye Ol / Başvuru Formu butonlarıyla açılır). */
+export const application = {
+  kicker: 'Üyelik başvurusu',
+  title: 'GBN Ankara ağına katılın',
+  intro:
+    'Bilgilerinizi bırakın, üyelik komitemiz sizinle iletişime geçsin. Her kategoriden yalnızca bir firma kabul edildiği için başvurular sırayla değerlendirilir.',
+  fields: {
+    name: 'Adınız Soyadınız',
+    phone: 'Telefon numaranız',
+    email: 'E-posta adresiniz',
+    category: 'Başvurduğunuz kategori',
+    categoryHint: 'Örn. Hafriyat, Cam Cephe, Yapı Kimyasalları, Ceza Hukuku',
+    message: 'Eklemek istedikleriniz (isteğe bağlı)',
+  },
+  // inovakademi.com/iletisim formundaki metinler
+  privacy:
+    'İnovakademi, bilgilerinizi kimseyle paylaşmaz. Vermiş olduğunuz bilgiler, size hizmet vermek için iletişim amacıyla kullanılmaktadır. Hizmet sağlayıcı: İnovakademi Eğitim ve Danışmanlık Hizmetleri Ltd. Şti.',
+  kvkk: {
+    label: 'KVKK kapsamında verilerimin işlenmesini kabul ediyorum.',
+    href: 'https://inovakademi.com/kvkk/',
+    required: 'Başvuruyu göndermek için KVKK onayını işaretleyin.',
+  },
+  mailTo: 'gbn@inovakademi.com',
+  success: {
+    title: 'Başvurunuz alındı',
+    text: 'Teşekkür ederiz. Üyelik komitemiz başvurunuzu değerlendirip en kısa sürede sizinle iletişime geçecek.',
+    mailText: 'E-posta uygulamanızda başvurunuz hazırlandı. Gönder tuşuna basmanız yeterli. Üyelik komitemiz en kısa sürede sizinle iletişime geçecek.',
+  },
+  error: 'Başvuru gönderilemedi. Lütfen tekrar deneyin ya da gbn@inovakademi.com adresine yazın.',
 } as const;

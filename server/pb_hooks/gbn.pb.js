@@ -385,3 +385,37 @@ routerAdd(
   },
   $apis.requireSuperuserAuth(),
 );
+
+// ---------- gbntr.com üyelik başvurusu: durum "new", yöneticilere bildirim + e-posta ----------
+onRecordCreate((e) => {
+  e.record.set("status", "new");
+  e.next();
+}, "applications");
+
+onRecordAfterCreateSuccess((e) => {
+  try {
+    const lib = require(`${__hooks}/gbn_lib.js`);
+    const a = e.record;
+    const managers = lib.managersFor(e.app, "");
+    for (const m of managers) {
+      lib.notify(e.app, m.id, "system", "Web sitesinden üyelik başvurusu", `${a.getString("name")} (${a.getString("category")}) başvuru formunu doldurdu.`, "/yonetim");
+    }
+    lib.sendMail(
+      e.app,
+      [...managers.map((m) => m.email()), lib.env("GBN_APPLICATION_MAIL", "gbn@inovakademi.com")],
+      `Web sitesinden üyelik başvurusu: ${a.getString("name")}`,
+      "Yeni üyelik başvurusu (gbntr.com)",
+      [
+        `Ad Soyad: ${a.getString("name")}`,
+        `Telefon: ${a.getString("phone")} · E-posta: ${a.getString("email")}`,
+        `Başvurulan kategori: ${a.getString("category")}`,
+        a.getString("message") ? `Not: ${a.getString("message")}` : "Ek not yok.",
+        "KVKK onayı verildi.",
+      ],
+      { label: "Başvuruları gör", url: lib.appUrl("yonetim") },
+    );
+  } catch (err) {
+    e.app.logger().error("GBN başvuru bildirimi", "error", String(err));
+  }
+  e.next();
+}, "applications");

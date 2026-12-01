@@ -20,9 +20,9 @@ export const pages: PageRoute[] = [
     key: 'home',
     path: '/',
     Component: HomePage,
-    title: "GBN — Güç Birliği Networking | Türkiye'nin İş Ağı",
+    title: "GBN — Güç Birliği Networking | Ankara'nın İş Ağı",
     description:
-      'KOBİ sahipleri ve girişimciler için Türkiye merkezli iş ağı. Kontaklarını aç, güvenilir iş ortaklıklarıyla somut sonuçlar elde et.',
+      'Girişimciler ve iş insanları için Ankara merkezli iş ağı. Networkünü aç, daha fazla nitelikli müşteriye ulaş.',
   },
   {
     key: 'about',
@@ -30,7 +30,7 @@ export const pages: PageRoute[] = [
     Component: AboutPage,
     title: `Hakkımızda — ${SUFFIX}`,
     description:
-      '34 yıllık networking deneyimiyle kurulan GBN, KOBİ sahiplerini ve girişimcileri güvene dayalı bir iş ağında buluşturur. Vizyonumuz, misyonumuz ve değerlerimiz.',
+      '34 yıllık networking deneyimiyle kurulan GBN, girişimcileri ve iş insanlarını güvene dayalı bir iş ağında buluşturur. Vizyonumuz, misyonumuz ve değerlerimiz.',
   },
   {
     key: 'events',
@@ -38,7 +38,7 @@ export const pages: PageRoute[] = [
     Component: EventsPage,
     title: `Etkinlikler — ${SUFFIX}`,
     description:
-      "GBN aylık networking buluşmaları her ay Cumartesi 09:00–12:00. 2026–2027 buluşma takvimi: tanışma toplantısı, spesifik talepler ve konuk konuşmacı sunumu.",
+      "GBN aylık networking buluşmaları her ay Cumartesi 08:59 ile 12:00 arası. 2026-2027 buluşma takvimi: tanışma toplantısı, spesifik talepler ve konuk konuşmacı sunumu.",
   },
 ];
 

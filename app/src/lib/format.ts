@@ -92,3 +92,7 @@ export function greeting(d = new Date()): string {
 
 export const roleLabel = { member: 'Üye', president: 'Grup Başkanı', admin: 'Yönetici' } as const;
 export const statusLabel = { pending: 'Başvuru bekliyor', active: 'Aktif', passive: 'Pasif' } as const;
+
+/** Buluşma saati: "08:59 ile 12:00 arası" */
+export const timeRange = (e: { startTime?: string; endTime?: string }) =>
+  e.startTime ? (e.endTime ? `${e.startTime} ile ${e.endTime} arası` : e.startTime) : 'Saat duyuruda açıklanacak';

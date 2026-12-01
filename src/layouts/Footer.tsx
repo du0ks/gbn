@@ -1,10 +1,10 @@
-import { Linkedin, Instagram, MapPin, Phone, Printer, Mail } from 'lucide-react';
+import { Building2, Facebook, Instagram, MapPin, Phone, Printer, Mail } from 'lucide-react';
 import MembershipButton from '@/components/MembershipButton';
 import { asset, link } from '@/lib/paths';
 import { social } from '@/content';
 
 const company = {
-  name: 'İnovakademi Eğitim ve Dan. Hiz. Ltd. Şti.',
+  name: 'İnovakademi Eğitim ve Danışmanlık Hizmetleri Ltd. Şti.',
   address:
     'Cevizli Mahallesi Mustafa Kemal Caddesi Hukukçular Towers A Blok No: 66 A Kat: 18 D.No: 111 Kartal / İstanbul',
   tel: '+90 (216) 709 73 32',
@@ -20,9 +20,9 @@ const pages = [
 ];
 
 const socials = [
-  { href: social.linkedin, label: 'LinkedIn', Icon: Linkedin },
-  { href: social.instagram, label: 'Instagram', Icon: Instagram },
-];
+  { href: social.instagram, label: 'Instagram ' + social.instagramHandle, Icon: Instagram },
+  { href: social.facebook, label: 'Facebook', Icon: Facebook },
+].filter((s) => s.href);
 
 const headingClass = 'text-sm font-semibold text-foreground';
 const linkClass = 'text-sm text-muted-foreground transition-colors duration-150 hover:text-primary';
@@ -44,7 +44,7 @@ export default function Footer() {
               loading="lazy"
             />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              KOBİ sahipleri ve girişimciler için kurulan iş ağı.
+              Girişimcilerin ve iş insanlarının kontaklarını ve bağlantılarını birbirine açtığı Ankara merkezli iş ağı.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {socials.map(({ href, label, Icon }) => (
@@ -82,6 +82,10 @@ export default function Footer() {
             <h3 className={headingClass}>İletişim</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">
+                <Building2 size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <span className="font-semibold text-foreground">{company.name}</span>
+              </li>
+              <li className="flex gap-3">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
                 <span className="leading-relaxed">{company.address}</span>
               </li>
@@ -106,10 +110,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>{company.name}</p>
           <p suppressHydrationWarning>
             © {currentYear} Güç Birliği Networking (GBN). Tüm hakları saklıdır.
           </p>
-          <p>{company.name}</p>
         </div>
       </div>
     </footer>

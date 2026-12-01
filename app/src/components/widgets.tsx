@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import type { Member, Referral } from '@/api/types';
 import { useAction, useApp } from '@/lib/store';
 import { currentMonth, leaderboard, memberKpi, type Period } from '@/lib/kpi';
-import { daysUntil, daysUntilBirthday, firstName, formatDate, formatShort, parseDate, phoneDigits, tl, monthName } from '@/lib/format';
+import { daysUntil, daysUntilBirthday, firstName, formatDate, formatShort, parseDate, phoneDigits, tl, monthName, timeRange } from '@/lib/format';
 import { targets } from '@/config/rules';
 import { Avatar, Button, Card, Empty, Field, MemberLink, Ring, SectionTitle, Sheet } from './ui';
 
@@ -267,7 +267,7 @@ export function NextEvent({ vertical }: { vertical?: boolean } = {}) {
           </p>
           <p className="mt-1 font-heading font-bold leading-tight">{next.title}</p>
           <p className="mt-1 flex items-center gap-1 truncate text-xs text-white/70">
-            <MapPin size={12} className="text-primary" /> {next.startTime ? `${next.startTime}–${next.endTime ?? ''} · ` : ''}{next.location}
+            <MapPin size={12} className="text-primary" /> {next.startTime ? `${timeRange(next)} · ` : ''}{next.location}
           </p>
         </div>
         <ChevronRight size={20} className={`shrink-0 text-white/60 transition-transform group-hover:translate-x-1 ${vertical ? 'absolute right-5 top-6' : ''}`} />

@@ -1,10 +1,10 @@
-import { CalendarDays, CalendarPlus, ChevronDown, Clock, Instagram, Linkedin, MapPin } from 'lucide-react';
+import { CalendarDays, ChevronDown, Clock, Facebook, Instagram, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { Reveal } from '@/components/decor';
 import PageHero from '@/components/PageHero';
 import { events, social } from '@/content';
 import { asset } from '@/lib/paths';
-import { icsHref, useUpcomingMeetings, type Meeting } from '@/lib/meetings';
+import { useUpcomingMeetings, type Meeting } from '@/lib/meetings';
 
 export default function EventsPage() {
   const ev = events.upcoming;
@@ -38,13 +38,13 @@ export default function EventsPage() {
                     className="absolute inset-0 h-full w-full object-cover opacity-30"
                   />
                   <div className="relative flex items-start gap-3">
-                    <span className="font-heading text-7xl font-extrabold leading-none lg:text-8xl">{next.day}</span>
-                    <span className="mt-2 flex flex-col font-heading text-xl font-bold uppercase tracking-wider">
+                    <span className="font-heading text-6xl font-extrabold leading-none lg:text-7xl">{next.day}</span>
+                    <span className="mt-1.5 flex flex-col font-heading text-lg font-bold uppercase tracking-wider">
                       {next.month}
                       <span className="text-primary">{next.year}</span>
                     </span>
                   </div>
-                  <p className="relative mt-10 text-sm font-semibold uppercase tracking-widest text-white/80">
+                  <p className="relative mt-10 whitespace-nowrap text-xs font-semibold uppercase tracking-widest text-white/80">
                     {next.weekday} · {next.time}
                   </p>
                 </div>
@@ -63,20 +63,11 @@ export default function EventsPage() {
                     ))}
                   </ol>
 
-                  <div className="mt-8 flex flex-col gap-6 border-t border-border pt-6 lg:flex-row lg:items-end lg:justify-between">
-                    <dl className="flex flex-col gap-4 sm:flex-row sm:gap-10">
-                      <Detail Icon={CalendarDays} label="Tarih" value={`${next.day} ${next.month} ${next.year}, ${next.weekday}`} />
-                      <Detail Icon={Clock} label="Saat" value={next.time} />
-                      <Detail Icon={MapPin} label="Mekân" value={next.location} />
-                    </dl>
-                    <a
-                      href={icsHref(next, ev.title, ev.description)}
-                      download="gbn-bulusma.ics"
-                      className="inline-flex shrink-0 items-center gap-2 self-start bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent"
-                    >
-                      <CalendarPlus size={16} /> Takvime ekle
-                    </a>
-                  </div>
+                  <dl className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:flex-wrap sm:gap-x-10">
+                    <Detail Icon={CalendarDays} label="Tarih" value={`${next.day} ${next.month} ${next.year}, ${next.weekday}`} />
+                    <Detail Icon={Clock} label="Saat" value={next.time} />
+                    <Detail Icon={MapPin} label="Mekân" value={next.location} />
+                  </dl>
                 </div>
               </article>
             </Reveal>
@@ -118,23 +109,25 @@ export default function EventsPage() {
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href={social.linkedin}
+                  href={social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-white px-6 py-3 text-sm font-semibold text-primary transition-all duration-150 hover:bg-foreground hover:text-white active:scale-[0.98]"
                 >
-                  <Linkedin size={18} />
-                  LinkedIn
-                </a>
-                <a
-                  href={social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border-2 border-white/50 px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-primary"
-                >
                   <Instagram size={18} />
-                  Instagram
+                  {social.instagramHandle}
                 </a>
+                {social.facebook && (
+                  <a
+                    href={social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border-2 border-white/50 px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-primary"
+                  >
+                    <Facebook size={18} />
+                    Facebook
+                  </a>
+                )}
               </div>
             </div>
           </Reveal>
@@ -147,10 +140,10 @@ export default function EventsPage() {
 function Detail({ Icon, label, value }: { Icon: typeof Clock; label: string; value: string }) {
   return (
     <div className="flex items-start gap-3">
-      <Icon size={18} className="mt-0.5 shrink-0 text-primary" />
+      <Icon size={16} className="mt-0.5 shrink-0 text-primary" />
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{label}</dt>
-        <dd className="mt-1 font-medium text-foreground">{value}</dd>
+        <dt className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</dt>
+        <dd className="mt-0.5 whitespace-nowrap text-sm font-medium text-foreground">{value}</dd>
       </div>
     </div>
   );
@@ -202,13 +195,13 @@ function MeetingCard({ m, open, onToggle }: { m: Meeting; open: boolean; onToggl
             <ChevronDown size={18} className={`mt-1 shrink-0 opacity-50 transition-transform duration-300 lg:hidden ${open ? 'rotate-180' : ''}`} />
           </div>
           <p className="mt-4 font-heading text-lg font-bold leading-snug">{ev.title}</p>
-          <p className={`mt-1.5 flex items-center gap-1.5 text-sm transition-colors lg:group-hover/card:text-white/80 ${open ? 'text-white/80' : 'text-muted-foreground'}`}>
+          <p className={`mt-1.5 flex items-center gap-1.5 whitespace-nowrap text-xs transition-colors lg:group-hover/card:text-white/80 ${open ? 'text-white/80' : 'text-muted-foreground'}`}>
             <Clock size={14} className="text-primary" /> {m.weekday} · {m.time}
           </p>
 
           <div className={`grid transition-[grid-template-rows] duration-300 ease-out lg:group-hover/card:grid-rows-[1fr] lg:group-focus-visible/card:grid-rows-[1fr] ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
             <div className="overflow-hidden">
-              <p className="mt-3 flex items-center gap-1.5 text-sm text-white/80">
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-white/80">
                 <MapPin size={14} className="text-primary" /> {m.location}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-white/75">{ev.description}</p>
@@ -220,14 +213,6 @@ function MeetingCard({ m, open, onToggle }: { m: Meeting; open: boolean; onToggl
                   </li>
                 ))}
               </ol>
-              <a
-                href={icsHref(m, ev.title, ev.description)}
-                download={`gbn-bulusma-${m.date}.ics`}
-                onClick={(e) => e.stopPropagation()}
-                className="mt-4 inline-flex items-center gap-2 bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
-              >
-                <CalendarPlus size={15} /> Takvime ekle
-              </a>
             </div>
           </div>
         </div>

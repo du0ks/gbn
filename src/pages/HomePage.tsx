@@ -33,7 +33,7 @@ export default function HomePage() {
           <HeroNetwork />
 
           <div className="relative mx-auto w-full max-w-content px-4 sm:px-6 py-xxxl">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl lg:max-w-4xl">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-                className="mt-6 font-heading text-5xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl"
+                className="mt-6 font-heading text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-[4.1rem]"
               >
                 {home.hero.titleLine}
                 <br />
