@@ -9,5 +9,5 @@ export const CONTACT = {
   telHref: 'tel:+902167097332',
   company: 'İnovakademi Eğitim ve Danışmanlık Hizmetleri Ltd. Şti.',
   instagram: 'https://www.instagram.com/gbnetworking/',
-  kvkk: 'https://inovakademi.com/kvkk/',
+  kvkk: 'https://gbntr.com/kvkk/',
 };

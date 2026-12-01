@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { application } from '@/content';
+import { link } from '@/lib/paths';
 
 const OPEN_EVENT = 'gbn:apply';
 
@@ -186,7 +187,7 @@ export default function ApplicationModal() {
                     className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
                   />
                   <span>
-                    <a href={application.kvkk.href} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-primary/50 underline-offset-2 hover:text-primary">
+                    <a href={link(application.kvkk.href)} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-primary/50 underline-offset-2 hover:text-primary">
                       {application.kvkk.label}
                     </a>
                   </span>

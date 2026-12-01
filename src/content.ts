@@ -232,7 +232,7 @@ export const events = {
   follow: {
     title: 'Duyurulardan ilk sen haberdar ol',
     description:
-      'Mekân ve kayıt bilgileri sosyal medya hesaplarımızdan duyurulacak.',
+      'Buluşma duyuruları, konuk konuşmacılar ve buluşmalardan kareler Instagram hesabımızda.',
   },
 } as const;
 
@@ -247,9 +247,9 @@ export const meetings = {
   ],
   startTime: '08:59',
   endTime: '12:00',
-  location: 'Mekân duyuruda açıklanacak',
-  /** Mekânı açıklanan buluşmalar (tarih → mekân); listede olmayanlar `location` metnini gösterir. */
-  locations: { '2026-12-12': 'Greenpark Çukurambar' } as Record<string, string>,
+  location: 'Greenpark Çukurambar',
+  /** Farklı mekânda yapılacak buluşmalar (tarih → mekân); listede olmayanlar `location` mekânını gösterir. */
+  locations: {} as Record<string, string>,
 } as const;
 
 /** Üyelik başvuru formu (Üye Ol / Başvuru Formu butonlarıyla açılır). */
@@ -266,12 +266,11 @@ export const application = {
     categoryHint: 'Örn. Hafriyat, Cam Cephe, Yapı Kimyasalları, Ceza Hukuku',
     message: 'Eklemek istedikleriniz (isteğe bağlı)',
   },
-  // inovakademi.com/iletisim formundaki metinler
   privacy:
-    'İnovakademi, bilgilerinizi kimseyle paylaşmaz. Vermiş olduğunuz bilgiler, size hizmet vermek için iletişim amacıyla kullanılmaktadır. Hizmet sağlayıcı: İnovakademi Eğitim ve Danışmanlık Hizmetleri Ltd. Şti.',
+    'GBN, bilgilerinizi kimseyle paylaşmaz. Vermiş olduğunuz bilgiler, üyelik başvurunuzu değerlendirmek ve sizinle iletişime geçmek amacıyla kullanılmaktadır.',
   kvkk: {
     label: 'KVKK kapsamında verilerimin işlenmesini kabul ediyorum.',
-    href: 'https://inovakademi.com/kvkk/',
+    href: '/kvkk',
     required: 'Başvuruyu göndermek için KVKK onayını işaretleyin.',
   },
   mailTo: 'gbn@inovakademi.com',

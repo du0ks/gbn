@@ -3,6 +3,7 @@ import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import EventsPage from '@/pages/EventsPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import KvkkPage from '@/pages/KvkkPage';
 import { routeFromPathname } from '@/lib/paths';
 
 export interface PageRoute {
@@ -39,6 +40,13 @@ export const pages: PageRoute[] = [
     title: `Etkinlikler — ${SUFFIX}`,
     description:
       "GBN aylık networking buluşmaları her ay Cumartesi 08:59 ile 12:00 arası. 2026-2027 buluşma takvimi: tanışma toplantısı, spesifik talepler ve konuk konuşmacı sunumu.",
+  },
+  {
+    key: 'kvkk',
+    path: '/kvkk',
+    Component: KvkkPage,
+    title: `KVKK Aydınlatma Metni — ${SUFFIX}`,
+    description: 'GBN Gizlilik ve Kişisel Verileri Koruma Politikası: hangi kişisel verileri hangi amaçlarla işlediğimiz ve KVKK kapsamındaki haklarınız.',
   },
 ];
 

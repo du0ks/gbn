@@ -73,6 +73,11 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <a href={link('/kvkk')} className={linkClass}>
+                  KVKK Aydınlatma Metni
+                </a>
+              </li>
+              <li>
                 <MembershipButton className={linkClass + ' text-left'}>Üyelik</MembershipButton>
               </li>
             </ul>
