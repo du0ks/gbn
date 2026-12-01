@@ -80,7 +80,7 @@ function sendMail(app, to, subject, title, paragraphs, cta) {
     for (const address of list) {
       try {
         const message = new MailerMessage({
-          from: { address: meta.senderAddress || "gbn@inovakademi.com", name: meta.senderName || "GBN" },
+          from: { address: meta.senderAddress || "info@gbntr.com", name: meta.senderName || "GBN" },
           to: [{ address }],
           subject,
           html: emailHtml(title, paragraphs, cta),

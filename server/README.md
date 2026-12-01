@@ -150,7 +150,7 @@ Uygulama içinde yönetici yapmak için: panelde **Collections → users** → k
 Mail altyapısı hazır olduğunda:
 
 1. **Panel → Settings → Mail settings**
-   - *Sender name:* `GBN` · *Sender address:* `gbn@inovakademi.com` (migration ile önceden doldurulmuştur)
+   - *Sender name:* `GBN` · *Sender address:* `info@gbntr.com` (migration ile önceden doldurulmuştur)
    - *Use SMTP mail server* açın: SMTP host, port (genellikle 587 + TLS veya 465), kullanıcı adı ve şifre.
    - *Send test email* ile deneyin.
 2. Sunucu ortamında `GBN_MAIL_ENABLED=true` yapın (systemd dosyasında `Environment=GBN_MAIL_ENABLED=true`) ve `sudo systemctl daemon-reload && sudo systemctl restart gbn`.

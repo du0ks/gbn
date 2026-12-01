@@ -73,7 +73,7 @@ export function ProfilePage() {
             <MenuLink to="/bildirimler" icon={<Bell size={18} />} label="Bildirimler" />
             <MenuLink to="/aktivite" icon={<Footprints size={18} />} label="Aktivitem" />
             <MenuLink href={SITE_URL} icon={<ExternalLink size={18} />} label="gbntr.com" />
-            <MenuLink href={`mailto:${CONTACT.email}`} icon={<Mail size={18} />} label="Destek: gbn@inovakademi.com" />
+            <MenuLink href={`mailto:${CONTACT.email}`} icon={<Mail size={18} />} label={`Destek: ${CONTACT.email}`} />
             <button
               onClick={() => {
                 api.logout();

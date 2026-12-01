@@ -402,7 +402,7 @@ onRecordAfterCreateSuccess((e) => {
     }
     lib.sendMail(
       e.app,
-      [...managers.map((m) => m.email()), lib.env("GBN_APPLICATION_MAIL", "gbn@inovakademi.com")],
+      [...managers.map((m) => m.email()), lib.env("GBN_APPLICATION_MAIL", "info@gbntr.com")],
       `Web sitesinden üyelik başvurusu: ${a.getString("name")}`,
       "Yeni üyelik başvurusu (gbntr.com)",
       [

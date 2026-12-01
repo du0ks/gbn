@@ -4,7 +4,7 @@ export const PB_URL = (import.meta.env.VITE_PB_URL as string | undefined) || '';
 export const LIVE = AUTH_ENABLED && !!PB_URL;
 export const SITE_URL = 'https://gbntr.com';
 export const CONTACT = {
-  email: 'gbn@inovakademi.com',
+  email: 'info@gbntr.com',
   tel: '+90 (216) 709 73 32',
   telHref: 'tel:+902167097332',
   company: 'İnovakademi Eğitim ve Danışmanlık Hizmetleri Ltd. Şti.',

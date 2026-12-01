@@ -12,7 +12,7 @@ export interface KvkkSection {
   blocks: KvkkBlock[];
 }
 
-const EMAIL = 'gbn@inovakademi.com';
+const EMAIL = 'info@gbntr.com';
 const ADDRESS =
   'Cevizli Mahallesi Mustafa Kemal Caddesi Hukukçular Towers A Blok No: 66 A Kat: 18 D.No: 111 Kartal / İstanbul';
 

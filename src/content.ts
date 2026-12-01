@@ -273,11 +273,11 @@ export const application = {
     href: '/kvkk',
     required: 'Başvuruyu göndermek için KVKK onayını işaretleyin.',
   },
-  mailTo: 'gbn@inovakademi.com',
+  mailTo: 'info@gbntr.com',
   success: {
     title: 'Başvurunuz alındı',
     text: 'Teşekkür ederiz. Üyelik komitemiz başvurunuzu değerlendirip en kısa sürede sizinle iletişime geçecek.',
     mailText: 'E-posta uygulamanızda başvurunuz hazırlandı. Gönder tuşuna basmanız yeterli. Üyelik komitemiz en kısa sürede sizinle iletişime geçecek.',
   },
-  error: 'Başvuru gönderilemedi. Lütfen tekrar deneyin ya da gbn@inovakademi.com adresine yazın.',
+  error: 'Başvuru gönderilemedi. Lütfen tekrar deneyin ya da info@gbntr.com adresine yazın.',
 } as const;

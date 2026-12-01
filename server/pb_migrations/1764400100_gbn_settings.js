@@ -22,7 +22,7 @@ migrate(
     const settings = app.settings();
     settings.meta.appName = "GBN";
     settings.meta.senderName = "GBN";
-    settings.meta.senderAddress = "gbn@inovakademi.com";
+    settings.meta.senderAddress = "info@gbntr.com";
     app.save(settings);
 
     const users = app.findCollectionByNameOrId("users");

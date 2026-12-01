@@ -10,7 +10,7 @@ const company = {
   tel: '+90 (216) 709 73 32',
   telHref: 'tel:+902167097332',
   fax: '0850 522 34 03',
-  email: 'gbn@inovakademi.com',
+  email: 'info@gbntr.com',
 };
 
 const pages = [
